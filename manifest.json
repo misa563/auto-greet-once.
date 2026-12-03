@@ -1,0 +1,15 @@
+{
+  "name": "AutoGreetOnce",
+  "description": "Send greeting once per opened channel",
+  "authors": [
+    {
+      "name": "You",
+      "id": "0"
+    }
+  ],
+  "main": "src/index.js",
+  "vendetta": {
+    "icon": "ic_message_edit"
+  },
+  "hash": "159989b3fd863cb2711f3f9f26e6ef633e75ccc867b0460f6a3197eeb80666a7"
+}
