@@ -28,6 +28,16 @@ jobs:
             const manifest = JSON.parse(fs.readFileSync('dist/manifest.json', 'utf8'));
             manifest.hash = crypto.createHash('sha256').update(code).digest('hex');
             fs.writeFileSync('dist/manifest.json', JSON.stringify(manifest, null, 2));
+            const repoIndex = [
+              {
+                name: manifest.name || 'AutoGreetOnce',
+                description: manifest.description || 'Sends a greeting once per channel',
+                version: manifest.version || '1.0.0',
+                url: 'https://misa563.github.io/auto-greet-once/index.js',
+                hash: manifest.hash
+              }
+            ];
+            fs.writeFileSync('dist/index.json', JSON.stringify(repoIndex, null, 2));
           "
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
