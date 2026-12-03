@@ -19,7 +19,7 @@ jobs:
       - name: Install bundler and build
         run: |
           mkdir -p dist
-          npx --yes esbuild src/index.js --bundle --format=cjs --outfile=dist/index.js
+          npx --yes esbuild src/index.js --bundle --format=cjs --external:@vendetta/* --outfile=dist/index.js
           cp manifest.json dist/manifest.json
           node -e "
             const fs = require('fs');
