@@ -1,0 +1,9 @@
+[
+  {
+    "name": "AutoGreetOnce",
+    "description": "Send greeting once per opened channel",
+    "version": "1.0.0",
+    "url": "https://misa563.github.io/auto-greet-once/index.js",
+    "hash": "159989b3fd863cb2711f3f9f26e6ef633e75ccc867b0460f6a3197eeb80666a7"
+  }
+]
