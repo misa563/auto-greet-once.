@@ -1,0 +1,36 @@
+name: Build Plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install bundler and build
+        run: |
+          mkdir -p dist
+          npx --yes esbuild src/index.js --bundle --format=cjs --outfile=dist/index.js
+          cp manifest.json dist/manifest.json
+          node -e "
+            const fs = require('fs');
+            const crypto = require('crypto');
+            const code = fs.readFileSync('dist/index.js');
+            const manifest = JSON.parse(fs.readFileSync('dist/manifest.json', 'utf8'));
+            manifest.hash = crypto.createHash('sha256').update(code).digest('hex');
+            fs.writeFileSync('dist/manifest.json', JSON.stringify(manifest, null, 2));
+          "
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
